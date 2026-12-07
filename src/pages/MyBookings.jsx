@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Download, X } from "lucide-react";
 import { bookingApi, walletApi, download, newKey, errMsg } from "../services/api";
 import { useAuth } from "../context/AuthContext";
@@ -24,11 +25,12 @@ export default function MyBookings() {
       {msg && <p className="card text-rose-600">{msg}</p>}
       {list.length === 0 && <p className="card text-center text-slate-500">No bookings yet. Pick a service to get started.</p>}
       {list.map((b) => (
-        <div key={b._id} className="card">
+        <div key={b._id} className="card card-bar">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex-1"><p className="text-xs text-slate-500">{b.trackingNumber}</p><h3 className="font-bold text-royal">{b.service?.name}</h3>
               <p className="text-sm text-slate-500">{b.scheduledDate} · {b.timeSlot} · {b.address?.area}{b.providerUser ? ` · ${b.providerUser.name}` : " · waiting for a provider"}</p></div>
             <span className={`badge ${statusColor[b.status]}`}>{statusLabel(b.status)}</span>
+            <Link to={`/bookings/${b._id}`} className="btn-ghost !py-1.5">Details</Link>
             <button onClick={() => setOpen(open === b._id ? null : b._id)} className="btn-ghost !py-1.5">{open === b._id ? "Hide" : "Timeline"}</button>
           </div>
           {open === b._id && <div className="mt-5"><Timeline history={b.statusHistory} current={b.status} /></div>}

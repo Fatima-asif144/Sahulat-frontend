@@ -9,10 +9,10 @@ export default function Wallet() {
   const topup = async () => { try { await walletApi.topup(Number(amt)); setErr(""); load(); } catch (e) { setErr(errMsg(e)); } };
   return (
     <div className="space-y-5">
-      <div className="rounded-[2rem] bg-royal p-8 text-white"><p className="text-lavender">Sahulat Wallet balance</p><p className="text-4xl font-extrabold">{pkr(data.balance)}</p></div>
+      <div className="hero p-8 text-white"><p className="text-white/80">Sahulat Wallet balance</p><p className="text-4xl font-extrabold">{pkr(data.balance)}</p></div>
       <DemoNotice />
       <div className="card flex flex-wrap items-end gap-3">
-        <label className="text-sm font-semibold">Add demo funds (PKR 100 – 50,000)<input type="number" min="100" max="50000" value={amt} onChange={(e) => setAmt(e.target.value)} className="input mt-1" /></label>
+        <label className="text-sm font-semibold">Add funds (PKR 100 – 50,000)<input type="number" min="100" max="50000" value={amt} onChange={(e) => setAmt(e.target.value)} className="input mt-1" /></label>
         <button onClick={topup} className="btn-coral">Add funds</button>{err && <p className="w-full text-sm text-rose-600">{err}</p>}
       </div>
       <div className="card"><h2 className="mb-3 font-bold text-royal">Transaction history</h2>

@@ -20,7 +20,7 @@ export default function Bell() {
   return (
     <div className="relative">
       <button onClick={() => setOpen(!open)} aria-label={t("notifications")} className="relative rounded-full bg-lavender p-2 text-royal"><BellIcon size={20} />
-        {unread > 0 && <span className="absolute -end-1 -top-1 rounded-full bg-coral px-1.5 text-xs font-bold text-white">{unread}</span>}</button>
+        {unread > 0 && <span className="absolute -end-1 -top-1 rounded-full bg-coral px-1.5 text-xs font-bold text-ink">{unread}</span>}</button>
       {open && (
         <div className="absolute end-0 z-50 mt-2 max-h-96 w-80 overflow-auto card !p-2">
           {unread > 0 && <button onClick={readAll} className="w-full p-2 text-end text-xs font-semibold text-royal">Mark all as read</button>}

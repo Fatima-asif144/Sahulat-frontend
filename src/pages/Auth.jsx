@@ -1,3 +1,4 @@
+import { User, Briefcase } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
@@ -11,7 +12,7 @@ export function Login() {
   const { login } = useAuth(); const nav = useNavigate(); const [err, setErr] = useState("");
   const submit = async (d) => { try { const u = await login(d); nav(home[u.role]); } catch (e) { setErr(errMsg(e)); } };
   return (
-    <Shell title="Welcome back" footer={<>New here? <Link className="font-semibold text-coral" to="/signup">Create an account</Link></>}>
+    <Shell title="Welcome back" footer={<>New here? <Link className="font-semibold text-royal underline" to="/signup">Create an account</Link></>}>
       <form onSubmit={handleSubmit(submit)} className="space-y-4">
         <Field label="Email" error={errors.email && "Enter a valid email"}><input className="input mt-1" type="email" {...register("email", { required: true })} /></Field>
         <Field label="Password" error={errors.password && "Password is required"}><input className="input mt-1" type="password" {...register("password", { required: true })} /></Field>
@@ -21,7 +22,7 @@ export function Login() {
   );
 }
 export function Signup() {
-  const { register, handleSubmit, watch, formState: { errors } } = useForm({ defaultValues: { role: "customer", category: "home" } });
+  const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({ defaultValues: { role: "customer", category: "home" } });
   const { signup } = useAuth(); const nav = useNavigate(); const [err, setErr] = useState("");
   const role = watch("role");
   const submit = async (d) => {
@@ -29,9 +30,16 @@ export function Signup() {
     try { const u = await signup(body); nav(home[u.role]); } catch (e) { setErr(errMsg(e)); }
   };
   return (
-    <Shell title="Create your account" footer={<>Have an account? <Link className="font-semibold text-coral" to="/login">Log in</Link></>}>
+    <Shell title="Create your account" footer={<>Have an account? <Link className="font-semibold text-royal underline" to="/login">Log in</Link></>}>
       <form onSubmit={handleSubmit(submit)} className="space-y-4">
-        <Field label="I am a"><select className="input mt-1" {...register("role")}><option value="customer">Customer</option><option value="provider">Service provider</option><option value="admin">Admin</option></select></Field>
+        <input type="hidden" {...register("role")} />
+        <div className="grid grid-cols-2 gap-3">
+          {[["customer", "I need services", "Book and track services", User], ["provider", "I provide services", "Take jobs and earn", Briefcase]].map(([v, h, d, I]) => (
+            <button type="button" key={v} onClick={() => setValue("role", v)} className={`rounded-2xl p-3 text-start ring-1 transition ${role === v ? "bg-lavender ring-2 ring-royal" : "bg-white/70 ring-royal/15 hover:bg-lavender/60"}`}>
+              <span className={`mb-2 grid h-9 w-9 place-items-center rounded-xl text-white ${v === "customer" ? "bg-gradient-to-br from-amber-300 to-coral !text-ink" : "bg-gradient-to-br from-royal-soft to-royal"}`}><I size={18} /></span>
+              <b className="block text-sm">{h}</b><span className="text-xs text-slate-500">{d}</span></button>))}
+        </div>
+        <p className="text-xs text-slate-500">Admin? <button type="button" className="font-semibold text-royal underline" onClick={() => setValue("role", "admin")}>Use an invite code</button></p>
         <Field label="Full name" error={errors.name && "Name is required"}><input className="input mt-1" {...register("name", { required: true, minLength: 2 })} /></Field>
         <Field label="Email" error={errors.email && "Enter a valid email"}><input className="input mt-1" type="email" {...register("email", { required: true })} /></Field>
         <Field label="Mobile (03XXXXXXXXX)" error={errors.phone && "Invalid Pakistani mobile number"}><input className="input mt-1" {...register("phone", { pattern: /^(\+92|0)?3\d{9}$/ })} /></Field>
